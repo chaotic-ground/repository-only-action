@@ -37,4 +37,6 @@ jobs:
             LICENSE
             .github/*
             .release-please-*
+            .tf/*
+            .gitignore
             test/*
