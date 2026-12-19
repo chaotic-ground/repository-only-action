@@ -1,4 +1,4 @@
-# repository-only
+# repository-only-action
 
 Fails a pull request titled `feat` or `fix` when every file it changes is part
 of the repository rather than the program: documentation, CI, settings and the
@@ -26,7 +26,7 @@ jobs:
     permissions:
       pull-requests: read
     steps:
-      - uses: chaotic-ground/repository-only@<commit SHA>  # vX.Y.Z
+      - uses: chaotic-ground/repository-only-action@<commit SHA>  # vX.Y.Z
         with:
           paths: |
             docs/*
@@ -37,7 +37,7 @@ jobs:
 
 `edited` makes the check run again when the title changes. No checkout is
 needed; the changed files come from the API. Pin the commit SHA of a
-[release](https://github.com/chaotic-ground/repository-only/releases); there is
+[release](https://github.com/chaotic-ground/repository-only-action/releases); there is
 no moving `v1` tag.
 
 ## Inputs
