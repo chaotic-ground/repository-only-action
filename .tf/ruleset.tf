@@ -1,4 +1,8 @@
-# New ruleset: create it with a local `tofu apply`, then add an import block.
+import {
+  id = "repository-only-action:30006405"
+  to = github_repository_ruleset.default
+}
+
 resource "github_repository_ruleset" "default" {
   name        = "default"
   repository  = github_repository.this.name
