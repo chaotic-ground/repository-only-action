@@ -1,6 +1,5 @@
 'use strict';
 
-// A shell case pattern, where * also crosses slashes, as a regular expression over the whole path.
 function toRegExp(pattern) {
   const body = pattern
     .split('')
@@ -17,8 +16,6 @@ function parsePatterns(text) {
     .map(toRegExp);
 }
 
-// The type is what comes before the first "(", "!" or ":", as in "fix(build):" or "feat!:".
-// A title too malformed to have one is for a title linter to complain about.
 function typeOf(title) {
   return title.split(/[(!:]/)[0].replace(/\s/g, '').toLowerCase();
 }
