@@ -1,0 +1,27 @@
+name: Repository only
+description: >-
+  Fails a pull request titled feat or fix when it only changes files that are
+  not the program, such as documentation or CI.
+branding:
+  icon: filter
+  color: gray-dark
+
+inputs:
+  paths:
+    description: >-
+      Newline-separated patterns for files that are the repository rather than
+      the program, matched against the whole path as in a shell case
+      statement: * matches any characters, slashes included, and ? matches
+      one. For example docs/*, *.md, LICENSE, .github/*.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+      env:
+        PATTERNS: ${{ inputs.paths }}
+        CHECK: ${{ github.action_path }}/check.js
+      with:
+        script: |
+          await require(process.env.CHECK)({ github, context, core, patterns: process.env.PATTERNS });
